@@ -1,0 +1,4 @@
+id,scenario,owner,initial_l,initial_i,residual_l,residual_i,evidence,confidence,treatment,next_review
+R-01,Storage failure interrupts catalog access,Resilience lead,3,5,3,3,Restore drill D-01,high,mitigate,2026-06-01
+R-02,Overbroad role permits sensitive exports,Identity lead,4,5,4,4,Scope review D-02,low,mitigate,2026-07-12
+R-03,Stale records delay reporting,Data owner,3,3,2,2,Reconciliation D-03,high,accept,2026-09-30
