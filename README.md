@@ -1,42 +1,47 @@
-# Cyber Risk Assessment
+# Continuous Cyber Risk Intelligence
 
-Score inherent and residual risk, document uncertainty and track treatment decisions with a reproducible risk register.
+**Can the person who implemented a fix close their own risk?**
 
-**Decision** · Which risks need escalation before the next review board? This example uses a 5×5 ordinal matrix and a dated CSV register.
+![Sample outcomes](preview.svg)
 
-```bash
-python risk.py register.csv --as-of 2026-06-30
-python -m unittest -v
+Replay an ordered register of actions across three fictional services. Reconstruct ownership and supporting evidence, flag overdue work and separate implementation from independent verification. Feed another snapshot into the same command after each review cycle.
+
+## Try it offline
+
+Download or clone this repository. From the repository root, run the following with Python 3.11+ using only the standard library. The sample is fictional. No credentials or cloud account are needed.
+
+```sh
+python run.py
+python -m unittest discover -v
+python run.py --benchmark
 ```
 
-Python 3.10+. The sample ranks **R-02** first with residual score 16 and flags it for escalation. **R-01** is overdue even after its score dropped. All dates, roles and scenarios are illustrative.
+Open `local/index.html` in a browser. Filter by outcome, search the evidence and expand a decision to see its owner and next action. 
 
-## Calibrate before scoring
+[Example input](examples/input.json) · [Machine-readable output](examples/result.json) · [Decision logic](engine.py) · [Edge cases](test_engine.py)
 
-Agree on a one-year horizon and one business service per scenario. Describe cause → event → consequence. Use the highest credible impact across customer harm, outage, data and contractual obligations. Local leadership must approve the thresholds and exceptions.
+## What the sample shows
 
-| Level | Likelihood anchor | Impact anchor |
+| Subject | Decision | Evidence |
 |---|---|---|
-| 1 | Requires several exceptional conditions | Team absorbs the work |
-| 2 | Credible under unusual conditions | Limited internal disruption |
-| 3 | Plausible under normal operations | Customer-facing disruption with a workaround |
-| 4 | Recurring indicators or recent near miss | Material disruption or sensitive data exposure |
-| 5 | Repeated observed events | Sustained loss of a critical service |
+| R1 · Catalog | CLEAR | Closed |
+| R2 · Reporting | HOLD | Accepted |
+| R3 · Identity | REVIEW | Verification |
 
-Multiply likelihood by impact before controls and again using **verified** safeguards. Do not credit planned work. Scores rank attention and cannot estimate financial loss. Document assumptions and disagreements. Low confidence prompts additional evidence even when a score is low.
+**Change one assumption.** Move as_of one day earlier. The accepted exception changes from hold to review. Try changing the verifier to the risk owner and observe a rejected transition.
 
-| Residual score | Band | Example response |
-|---|---|---|
-| 1–4 | Low | Owner monitors |
-| 5–9 | Moderate | Record a decision and review date |
-| 10–15 | High | Assign mitigation and verify progress |
-| 16–25 | Critical | Escalate to leadership |
+## Review boundaries
 
-## Worked decision
+This educational workflow trusts authenticated upstream events. The input file itself is mutable. Use immutable event storage and authorization in a real service. An acceptance expires at the start of its expiry date. Review due dates are inclusive escalation boundaries. No timers, messages or ticket updates are triggered.
 
-A quarterly restore test recovered the catalog within the target window. R-01 keeps likelihood 3 because the outage can still occur. Tested recovery lowers impact from 5 to 3. The next test is overdue, so the owner must renew the evidence or revise the impact. A lower score alone cannot close the item.
+Pass a local JSON file as the first argument to substitute a snapshot. Keep private inputs outside Git. Output files are overwritten in `local/` unless you specify `--out DIR`. The SHA-256 identifies input bytes, without authenticating their origin. Treat exported HTML and JSON as sensitive whenever the source is sensitive. Only consume fresh results from a completed run.
 
-Use [decision.md](decision.md) for each exception. Reassess on material change or at the recorded date. The program validates completeness and scale, never grants risk acceptance.
+`--require-clear` returns 1 if any decision needs review or a hold. Invalid input exits nonzero. A clear decision applies only to the named check. This repository ships no scheduled jobs.
 
----
-[João Melo](https://github.com/efadder) · [Security portfolio](https://github.com/efadder/security-architecture-library/blob/main/PORTFOLIO.md)
+## Reproduction notes
+
+The submitted fixture produced 3 decisions. The local run passed 10 Python tests on Python 3.12.16. The benchmark measured median 0.0106 ms | p95 0.0157 ms across 51 warm evaluations of this small fixture on one shared Linux worker. Timing excludes I/O, rendering and setup. This is a reproducibility check, not a throughput or production claim.
+
+[Risk scoring exercise](FOUNDATIONS.md) · [Decision record](decision.md)
+
+[Earlier exercises and documentation](FOUNDATIONS.md) · [All ten projects](https://github.com/efadder/security-architecture-library/blob/main/PORTFOLIO.md)

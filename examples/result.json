@@ -1,0 +1,57 @@
+{
+  "project": "Continuous Cyber Risk Intelligence",
+  "input_sha256": "a18fcc73c8d8b068358c2c3d0fdb425ddb730203d9096d19e3ee621fdf6a6b81",
+  "decisions": [
+    {
+      "status": "clear",
+      "subject": "R1 · Catalog",
+      "evidence": "Closed",
+      "action": "Monitor for recurrence.",
+      "owner": "ops",
+      "metrics": {
+        "due": "2026-06-15",
+        "events": [
+          "E0",
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "proof": "Record-2",
+        "review": "Record-3"
+      }
+    },
+    {
+      "status": "hold",
+      "subject": "R2 · Reporting",
+      "evidence": "Accepted",
+      "action": "Reassess the exception.",
+      "owner": "ops",
+      "metrics": {
+        "due": "2026-05-30",
+        "events": [
+          "E4",
+          "E5"
+        ],
+        "proof": null,
+        "review": "Record-5"
+      }
+    },
+    {
+      "status": "review",
+      "subject": "R3 · Identity",
+      "evidence": "Verification",
+      "action": "Request independent retest.",
+      "owner": "ops",
+      "metrics": {
+        "due": "2026-06-15",
+        "events": [
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "proof": "Record-8",
+        "review": null
+      }
+    }
+  ]
+}

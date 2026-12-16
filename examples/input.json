@@ -1,0 +1,87 @@
+{
+  "as_of": "2026-05-30",
+  "reviewers": [
+    "qa"
+  ],
+  "events": [
+    {
+      "id": "E0",
+      "risk": "R1",
+      "date": "2026-05-01",
+      "actor": "ops",
+      "action": "open",
+      "owner": "ops",
+      "service": "Catalog",
+      "due": "2026-06-15"
+    },
+    {
+      "id": "E1",
+      "risk": "R1",
+      "date": "2026-05-02",
+      "actor": "ops",
+      "action": "assign",
+      "owner": "ops"
+    },
+    {
+      "id": "E2",
+      "risk": "R1",
+      "date": "2026-05-03",
+      "actor": "ops",
+      "action": "submit",
+      "evidence": "Record-2"
+    },
+    {
+      "id": "E3",
+      "risk": "R1",
+      "date": "2026-05-04",
+      "actor": "qa",
+      "action": "verify",
+      "evidence": "Record-3"
+    },
+    {
+      "id": "E4",
+      "risk": "R2",
+      "date": "2026-05-05",
+      "actor": "ops",
+      "action": "open",
+      "owner": "ops",
+      "service": "Reporting",
+      "due": "2026-06-15"
+    },
+    {
+      "id": "E5",
+      "risk": "R2",
+      "date": "2026-05-06",
+      "actor": "qa",
+      "action": "accept",
+      "evidence": "Record-5",
+      "expires": "2026-05-30"
+    },
+    {
+      "id": "E6",
+      "risk": "R3",
+      "date": "2026-05-07",
+      "actor": "ops",
+      "action": "open",
+      "owner": "ops",
+      "service": "Identity",
+      "due": "2026-06-15"
+    },
+    {
+      "id": "E7",
+      "risk": "R3",
+      "date": "2026-05-08",
+      "actor": "ops",
+      "action": "assign",
+      "owner": "ops"
+    },
+    {
+      "id": "E8",
+      "risk": "R3",
+      "date": "2026-05-09",
+      "actor": "ops",
+      "action": "submit",
+      "evidence": "Record-8"
+    }
+  ]
+}
