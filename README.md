@@ -39,4 +39,4 @@ A quarterly restore test recovered the catalog within the target window. R-01 ke
 Use [decision.md](decision.md) for each exception. Reassess on material change or at the recorded date. The program validates completeness and scale, never grants risk acceptance.
 
 ---
-[João Melo](https://github.com/efadder) · [Security portfolio](https://github.com/efadder#projects)
+[João Melo](https://github.com/efadder) · [Security portfolio](https://github.com/efadder/security-architecture-library/blob/main/PORTFOLIO.md)
