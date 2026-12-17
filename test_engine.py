@@ -50,3 +50,15 @@ class Decisions(unittest.TestCase):
         d["reviewers"] = "ops-qa"
         with self.assertRaises(ValueError):
             evaluate(d)
+
+    def test_padded_risk_id_rejected(self):
+        d = example()
+        d["events"][0]["risk"] = " R1 "
+        with self.assertRaises(ValueError):
+            evaluate(d)
+
+    def test_due_date_before_opening(self):
+        d = example()
+        d["events"][0]["due"] = "2026-04-28"
+        with self.assertRaises(ValueError):
+            evaluate(d)

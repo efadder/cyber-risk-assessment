@@ -28,6 +28,8 @@ def evaluate(data):
         key, action, actor = event["risk"], event["action"], identity(event["actor"])
         if event["id"] in seen or not event["id"].strip() or not key.strip():
             raise ValueError("Duplicate event or missing event or risk ID")
+        if key != key.strip() or event["id"] != event["id"].strip():
+            raise ValueError("Use canonical event and risk IDs")
         seen.add(event["id"])
         case = cases.setdefault(key, dict(state="new", history=[], last=date.min))
         stamp = date.fromisoformat(event["date"])
@@ -36,6 +38,8 @@ def evaluate(data):
         if action in ("open", "reopen"):
             case.update(owner=identity(event["owner"]), due=date.fromisoformat(event["due"]),
                         service=event["service"], proof=None, review=None)
+            if case["due"] < stamp:
+                raise ValueError("Review date precedes opening date")
         if action == "assign":
             case["owner"] = identity(event["owner"])
         if action == "submit":
