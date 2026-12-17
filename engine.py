@@ -12,29 +12,39 @@ TRANSITIONS = {
 }
 
 
+def identity(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Missing identity")
+    return value.strip().casefold()
+
+
 def evaluate(data):
+    if not isinstance(data["reviewers"], list):
+        raise ValueError("Expected a list of independent reviewers")
+    reviewers = {identity(name) for name in data["reviewers"]}
     today = date.fromisoformat(data["as_of"])
     cases, seen = {}, set()
     for event in data["events"]:
-        key, action, actor = event["risk"], event["action"], event["actor"]
-        if event["id"] in seen or not actor.strip():
-            raise ValueError("Duplicate event or missing actor")
+        key, action, actor = event["risk"], event["action"], identity(event["actor"])
+        if event["id"] in seen or not event["id"].strip() or not key.strip():
+            raise ValueError("Duplicate event or missing event or risk ID")
         seen.add(event["id"])
         case = cases.setdefault(key, dict(state="new", history=[], last=date.min))
         stamp = date.fromisoformat(event["date"])
         if not case["last"] <= stamp <= today or action not in TRANSITIONS[case["state"]]:
             raise ValueError("Invalid transition or date")
         if action in ("open", "reopen"):
-            case.update(owner=event["owner"], due=date.fromisoformat(event["due"]),
+            case.update(owner=identity(event["owner"]), due=date.fromisoformat(event["due"]),
                         service=event["service"], proof=None, review=None)
         if action == "assign":
-            case["owner"] = event["owner"]
+            case["owner"] = identity(event["owner"])
         if action == "submit":
             if actor != case["owner"] or not event["evidence"].strip():
                 raise ValueError("Owner evidence required")
             case["proof"] = event["evidence"]
+            case["review"] = None  # Prior rejection belongs to the previous submission.
         if action in ("verify", "reject", "accept"):
-            if actor == case["owner"] or actor not in data["reviewers"] or not event["evidence"].strip():
+            if actor == case["owner"] or actor not in reviewers or not event["evidence"].strip():
                 raise ValueError("Independent review required")
             case["review"] = event["evidence"]
         if action == "accept":
